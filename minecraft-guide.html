@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Complete Minecraft Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400;700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1eb;
+      --card-bg: #ffffff;
+      --header-bg: #f9f7f3;
+      --header-active: #eef5e8;
+      --border: #ddd5c8;
+      --text: #2a2520;
+      --text-body: #4a4540;
+      --accent: #3d7a1c;
+      --accent-dim: #2d5a10;
+      --accent-glow: rgba(61, 122, 28, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --card-bg: #232323;
+        --header-bg: #2a2a2a;
+        --header-active: #2d3a2d;
+        --border: #333;
+        --text: #e8e4dc;
+        --text-body: #c4bfb6;
+        --accent: #7fba5c;
+        --accent-dim: #5a8a3e;
+        --accent-glow: rgba(127, 186, 92, 0.08);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, sans-serif;
+      padding: 24px 16px 60px;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; }
+
+    .header { text-align: center; margin-bottom: 32px; }
+    .header-icon { font-size: 48px; margin-bottom: 8px; }
+    h1 {
+      font-family: 'Vollkorn', Georgia, serif;
+      font-size: 32px; font-weight: 900;
+      color: var(--text); line-height: 1.2;
+    }
+    .subtitle {
+      font-family: 'Vollkorn', Georgia, serif;
+      font-size: 15px; color: var(--accent);
+      margin-top: 8px; font-style: italic;
+    }
+
+    .controls { text-align: right; margin-bottom: 16px; }
+    .btn-toggle-all {
+      background: var(--header-bg); border: 1px solid var(--border);
+      color: var(--accent); padding: 6px 14px; border-radius: 6px;
+      cursor: pointer; font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px; font-weight: 600;
+    }
+    .btn-toggle-all:hover { background: var(--header-active); }
+
+    .section {
+      margin-bottom: 12px; border-radius: 8px;
+      border: 1px solid var(--border); overflow: hidden;
+      background: var(--card-bg);
+    }
+    .section.open { box-shadow: 0 2px 12px rgba(0,0,0,0.12); }
+
+    .section-header {
+      width: 100%; padding: 16px 20px;
+      background: var(--header-bg); border: none; cursor: pointer;
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'Vollkorn', Georgia, serif;
+      font-size: 18px; font-weight: 700; color: var(--text); text-align: left;
+    }
+    .section.open .section-header { background: var(--header-active); }
+    .section-icon { font-size: 24px; flex-shrink: 0; }
+    .section-title { flex: 1; }
+    .section-arrow { font-size: 14px; opacity: 0.5; flex-shrink: 0; transition: transform 0.2s; }
+    .section.open .section-arrow { transform: rotate(90deg); }
+
+    .section-body { display: none; padding: 8px 20px 20px; }
+    .section.open .section-body { display: block; }
+
+    .content-block { margin-top: 16px; }
+    .content-block h3 {
+      font-family: 'Vollkorn', Georgia, serif;
+      font-size: 16px; font-weight: 700; color: var(--accent);
+      margin-bottom: 8px; line-height: 1.3;
+    }
+    .content-block p {
+      font-size: 14.5px; line-height: 1.75;
+      color: var(--text-body); white-space: pre-wrap;
+    }
+    .content-block strong { color: var(--text); font-weight: 600; }
+
+    /* Image strips */
+    .img-strip {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      margin-top: 14px; align-items: flex-end;
+    }
+    .img-item {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 5px;
+    }
+    .img-item img {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .img-item img.mob  { height: 90px; width: auto; image-rendering: auto; }
+    .img-item img.block { height: 64px; width: auto; image-rendering: auto; }
+    .img-item img.sprite { height: 48px; width: auto; }
+    .img-item span {
+      font-size: 11px; color: var(--text-body);
+      font-family: 'Source Sans 3', sans-serif;
+      text-align: center;
+    }
+
+    .footer {
+      margin-top: 32px; padding: 20px; border-radius: 8px;
+      background: var(--accent-glow); border: 1px solid var(--accent-dim);
+      text-align: center;
+    }
+    .footer-quote { font-family: 'Vollkorn', Georgia, serif; font-size: 15px; color: var(--accent); font-style: italic; }
+    .footer-sub { font-size: 13px; color: var(--text-body); margin-top: 8px; }
+
+    @page {
+      margin: 1.8cm 1.5cm;
+    }
+    @media print {
+      body { background: white; color: black; padding: 0; margin: 0; font-size: 13px; }
+      .container { max-width: 100%; }
+      .header { margin-bottom: 16px; }
+      .header-icon { font-size: 32px; }
+      h1 { font-size: 22px; }
+      .subtitle { font-size: 13px; margin-top: 4px; }
+      .controls { display: none; }
+
+      /* sections can span pages — avoid only orphans headers at page bottom */
+      .section {
+        box-shadow: none;
+        border-color: #ccc;
+        margin-bottom: 6px;
+        break-inside: auto;
+      }
+      .section-header {
+        background: #f0f0f0 !important;
+        padding: 10px 16px;
+        font-size: 15px;
+        break-after: avoid; /* never leave a header alone at bottom of page */
+      }
+      .section-body { display: block !important; padding: 4px 16px 12px; }
+      .section-arrow { display: none; }
+
+      /* keep each content block together, but let the section flow across pages */
+      .content-block {
+        break-inside: avoid;
+        margin-top: 10px;
+      }
+      .content-block h3 { color: #2d5a10; font-size: 13px; margin-bottom: 4px; }
+      .content-block p { color: #333; font-size: 12.5px; line-height: 1.6; }
+
+      .img-strip { break-inside: avoid; margin-top: 8px; gap: 10px; }
+      .img-item img.mob { height: 70px; }
+      .img-item img.block { height: 50px; }
+      .img-item img.sprite { height: 36px; }
+
+      .footer { border-color: #aaa; break-inside: avoid; margin-top: 16px; padding: 12px; }
+      .footer-quote { font-size: 13px; }
+      .footer-sub { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-icon">⛏️</div>
+    <h1>The Complete Minecraft Guide</h1>
+    <p class="subtitle">From first tree punch to Ender Dragon — everything a father and son need to know</p>
+  </div>
+
+  <div class="controls">
+    <button class="btn-toggle-all" onclick="toggleAll()">Expand All</button>
+  </div>
+
+  <div id="sections"></div>
+
+  <div class="footer">
+    <p class="footer-quote">"The only wrong way to play Minecraft is to not enjoy it."</p>
+    <p class="footer-sub">Don't stress about doing things "right." Explore, build, fail, learn, and have fun together.</p>
+  </div>
+
+</div>
+
+<script>
+const SECTIONS = [
+  {
+    id: "core-concepts",
+    icon: "🧱",
+    title: "Core Concepts You Need First",
+    content: [
+      {
+        heading: "How Minecraft Works",
+        text: `Minecraft is an open-world survival/creative game made of 1-meter blocks. There's no mandatory storyline — you set your own goals. But there IS a final boss (the Ender Dragon) and a loose progression path that most players follow.
+
+The world is procedurally generated and essentially infinite. It has three dimensions: the Overworld (where you spawn), the Nether (a hellish dimension you portal into), and the End (where the final boss lives).
+
+Everything revolves around gathering resources, crafting tools, building shelter, and surviving hostile mobs (monsters) that spawn in darkness.`
+      },
+      {
+        heading: "Game Modes",
+        text: `**Survival** — You gather everything, can die, need food. This is the "real" game.
+**Creative** — Unlimited blocks, you can fly, can't die. Great for building practice and testing ideas before committing in survival.
+**Hardcore** — Survival but one life only. World deletes on death. Not recommended yet.
+**Adventure** — For custom maps. Ignore for now.
+
+**Pro tip:** Start a Creative world alongside your Survival world. Use Creative to practice redstone, test building designs, or figure out how to navigate a structure before risking your survival gear.`
+      },
+      {
+        heading: "Difficulty Settings",
+        text: `**Peaceful** — No hostile mobs spawn. You regenerate health automatically. Good for pure building.
+**Easy** — Mobs spawn but deal less damage. You can't starve to death (health stops at 5 hearts).
+**Normal** — Standard experience. Recommended once you're comfortable.
+**Hard** — Mobs deal more damage, doors can be broken by zombies, you CAN starve to death.
+
+**Pro tip for father-son play:** Start on Easy. There's no shame in it. Switch to Normal once you stop dying to basic zombies. The jump to Hard is significant — save it for when you have enchanted diamond gear.`
+      },
+      {
+        heading: "The HUD and Health System",
+        text: `**Hearts** — 10 hearts = 20 health points. Each heart is 2 HP.
+**Hunger bar** — 10 drumsticks. When full (above 17/20 food points), you regenerate health. When empty, you take starvation damage.
+**Armor bar** — Appears above hearts when wearing armor. Each icon = 2 armor points.
+**Experience bar** — Green bar at bottom. XP is used for enchanting, NOT for leveling up stats. You lose XP on death.
+**Oxygen bubbles** — Appear when underwater. You have 15 seconds of air.
+
+**Pro tip:** Hunger doesn't just affect starvation — it controls healing. If your hunger bar is below 90% full, you heal slowly. Below 30%, you don't heal at all. Keeping food topped off IS your healing strategy.`
+      },
+      {
+        heading: "Understanding Light Levels",
+        text: `This is the single most important mechanic new players miss. Hostile mobs spawn in darkness — specifically at light level 0 (Java Edition, since 1.18).
+
+**Torches** emit light level 14 and prevent spawns within about 12 blocks.
+**Lanterns** emit light level 15 (slightly better).
+**Glowstone** emits light level 15.
+**Soul torches/lanterns** emit light level 10 — they look cool but are worse for mob-proofing.
+
+**Pro tip:** Place torches every 12 blocks in all directions to fully mob-proof an area. In caves, spam torches. You can never have too many. A stack of 64 torches is the minimum for any cave expedition.`,
+        images: [
+          { src: 'images/torch.png', label: 'Torch', cls: 'sprite' }
+        ]
+      }
+    ]
+  },
+  {
+    id: "day1",
+    icon: "🌅",
+    title: "Day 1 — The Critical First 10 Minutes",
+    content: [
+      {
+        heading: "Immediate Priorities (First 60 Seconds)",
+        text: `The moment you spawn, you're on a clock. You have roughly 10 real-world minutes before nightfall, and night WILL kill unprepared players.
+
+1. **Punch a tree.** Hold down the attack button on a log block. Break 4-6 logs minimum.
+2. **Open your inventory** (E key on PC). Convert logs into planks (1 log = 4 planks).
+3. **Make a crafting table** (4 planks in a 2×2 grid).
+4. **Place the crafting table** and make wooden pickaxe: 3 planks on top row, 2 sticks in center column.
+5. **Find stone** (gray blocks, often visible on hillsides or dig down 2-3 blocks). Mine at least 11 cobblestone.
+6. **Make a stone pickaxe, stone sword, and stone axe.** Stone tools are 2× faster and more durable than wood.
+
+The wooden pickaxe exists ONLY to mine your first cobblestone. Never make other wooden tools — they're a waste of resources.`,
+        images: [
+          { src: 'images/crafting_table.png', label: 'Crafting Table', cls: 'block' },
+          { src: 'images/furnace.png', label: 'Furnace', cls: 'block' }
+        ]
+      },
+      {
+        heading: "Before Sunset (Minutes 3-8)",
+        text: `Now that you have stone tools:
+
+**Kill animals.** Cows, pigs, sheep, chickens — kill everything you see and cook the meat later. You need at least 3 wool blocks from sheep (any color) for a bed. A bed is CRITICAL — it sets your respawn point and skips the dangerous night.
+
+**Gather more wood.** Get at least 20 more logs. You'll burn through wood faster than you expect.
+
+**Make a furnace** (8 cobblestone in a ring). Place it, put raw meat on top and wood/planks/coal on bottom.
+
+**Find or make shelter.** Three options:
+— Dig into a hillside 5 blocks deep, place a door.
+— Build a 5×5 dirt/cobblestone hut.
+— Find a village (if lucky) and commandeer a house.
+
+**Pro tip:** Your first shelter doesn't need to be pretty. A dirt box with a door, a bed, a crafting table, and a furnace is all you need. You'll build something real later.`
+      },
+      {
+        heading: "The Bed — Most Important Item in Early Game",
+        text: `Craft a bed (3 wool + 3 planks) and SLEEP IN IT the first night. This does two things:
+
+1. **Skips night** — no monsters to deal with.
+2. **Sets your spawn point** — if you die, you respawn HERE instead of the random world spawn (which you may never find again).
+
+**CRITICAL pro tip:** ALWAYS sleep in your bed when you move to a new base. If you die without a spawn point set, you could respawn thousands of blocks away from all your stuff.
+
+**Pro tip:** If playing multiplayer (even just two of you), ALL players must be in beds simultaneously for night to skip. Coordinate.`,
+        images: [
+          { src: 'images/bed.png', label: 'Bed', cls: 'block' }
+        ]
+      },
+      {
+        heading: "What Kills New Players on Night 1",
+        text: `**Zombies and Skeletons** — Most common. Zombies are melee, skeletons shoot arrows.
+**Creepers** — Green, silent, EXPLODE near you. They destroy blocks. The most hated mob in the game.
+**Spiders** — Can climb walls. Neutral during daytime, hostile at night.
+**Endermen** — Tall black figures. ONLY hostile if you look at their face. Don't look at them yet.
+
+**Pro tip:** If you're caught outside at night, pillar up. Jump and place a block beneath you repeatedly until you're 10+ blocks high. Mobs can't reach you (except skeletons — their arrows can). Wait for dawn. The sun burns zombies and skeletons.`,
+        images: [
+          { src: 'images/zombie.png', label: 'Zombie', cls: 'mob' },
+          { src: 'images/skeleton.png', label: 'Skeleton', cls: 'mob' },
+          { src: 'images/creeper.png', label: 'Creeper', cls: 'mob' },
+          { src: 'images/spider.png', label: 'Spider', cls: 'mob' },
+          { src: 'images/enderman.png', label: 'Enderman', cls: 'mob' }
+        ]
+      }
+    ]
+  },
+  {
+    id: "early-game",
+    icon: "⛏️",
+    title: "Days 2-10 — Early Game Essentials",
+    content: [
+      {
+        heading: "Establish a Real Base",
+        text: `Your dirt hut served its purpose. Now build something functional:
+
+**Minimum base requirements:**
+— Walls and roof (any solid block — cobblestone is fireproof and abundant)
+— Well-lit interior (torches every 6 blocks for aesthetics, every 12 for function)
+— Bed
+— Multiple furnaces (smelt faster with 2-3 running in parallel)
+— Chests for storage (2 chests side by side = double chest = 54 slots)
+— Crafting table
+— Secure entrance (a door, or better: a 1-wide entrance with a pressure plate so it auto-opens)
+
+**Pro tip:** Label your chests mentally or with item frames later. Dump chests become a nightmare. Organize early: one for ores/minerals, one for food, one for building blocks, one for tools/weapons/armor, one for miscellaneous.`
+      },
+      {
+        heading: "Mining Strategy — The Foundation of Everything",
+        text: `Mining is how you get iron, gold, diamonds, redstone, lapis lazuli, and emeralds. Good mining technique separates struggling players from thriving ones.
+
+**Branch Mining (Most Efficient for Diamonds):**
+1. Dig a staircase down to Y=-59 (press F3 on Java to see coordinates; on Bedrock, enable "Show Coordinates" in settings).
+2. At Y=-59, dig a long main tunnel (2 blocks high, 1 block wide).
+3. Every 3rd block on each side, dig a branch tunnel 20-30 blocks long.
+4. The 3-block spacing means you see every block in the walls between branches — nothing is hidden.
+
+**Y-Level Guide (as of 1.18+ world generation):**
+— **Diamonds:** Y=-59 to Y=-64 (deepslate level). Y=-59 is optimal.
+— **Iron:** Y=16 is the peak, but iron spawns broadly. You'll find plenty in normal caves.
+— **Gold:** Y=-16 peak, but found throughout deepslate.
+— **Coal:** Y=96 peak, found in mountains and near surface.
+— **Copper:** Y=48 peak.
+— **Lapis Lazuli:** Y=0 peak. You need this for enchanting.
+— **Redstone:** Y=-59, same level as diamonds.
+— **Emeralds:** Y=256 peak, ONLY in mountain biomes.
+
+**Pro tip:** Carry at least: 1 water bucket (for lava, more below), 64+ torches, a stack of cobblestone (bridging over lava lakes), food, and a crafting table. Leave your valuables at home — if you die mining, you don't want to lose your enchanted gear.`
+      },
+      {
+        heading: "The Water Bucket — Your Best Friend",
+        text: `A single water bucket is arguably the most powerful item in Minecraft. Craft one from 3 iron ingots.
+
+**Uses:**
+— **Lava protection:** Place water to turn lava into obsidian. Saved countless lives.
+— **Fall damage negation:** Place water at your feet just before hitting the ground. Called a "MLG water bucket." Hard to execute but practice it — it's a fundamental skill.
+— **Creeper damage control:** Water slows creeper approaches and reduces explosion block damage.
+— **Mob farming:** Water pushes mobs. Used in every mob farm design.
+— **Fire extinguisher:** Standing in water puts you out.
+— **Nether portal creation:** With a lava pool and water bucket, you can cast obsidian block by block without needing a diamond pickaxe to mine existing obsidian.
+
+**Pro tip:** ALWAYS carry a water bucket when mining, exploring, or doing anything remotely dangerous. It's a panic button for half the deadly situations in the game.
+
+**Pro tip:** Water doesn't work in the Nether — it evaporates instantly. Plan accordingly.`,
+        images: [
+          { src: 'images/water_bucket.png', label: 'Water Bucket', cls: 'sprite' }
+        ]
+      },
+      {
+        heading: "Food and Farming",
+        text: `You need sustainable food. Hunting random animals works early but doesn't scale.
+
+**Best early foods:**
+— **Bread** (3 wheat) — Easy, renewable, but only restores 5 hunger points. Fine for early game.
+— **Cooked porkchop / cooked beef** — 8 hunger points each. Best common foods in the game.
+— **Baked potato** — 5 hunger points. Potatoes are easy to farm and only need a furnace.
+
+**Setting up a wheat/carrot/potato farm:**
+1. Find seeds (break tall grass), or find carrots/potatoes in villages.
+2. Use a hoe on dirt/grass blocks near water (within 4 blocks of water source).
+3. Plant seeds. They grow through stages. Fully grown wheat is golden-brown. Fully grown carrots and potatoes stick out of the ground more visibly.
+4. Bonemeal (from bones dropped by skeletons, or composters) instantly grows crops.
+
+**Pro tip about Saturation:** Foods have a hidden "saturation" stat that matters more than the hunger bar suggests. Golden carrots have the highest saturation in the game — they're technically the best food despite only showing 6 hunger points. Cooked beef and porkchops are the practical best before you can mass-produce golden carrots.
+
+**Pro tip:** Build your farm INSIDE your base or surrounded by fences/walls with torches. Mobs can trample crops by jumping on them. One zombie can ruin an entire field.`
+      },
+      {
+        heading: "Iron — The First Real Milestone",
+        text: `Iron is the gateway material. It unlocks:
+— Iron pickaxe (needed to mine diamonds, gold, redstone, emeralds)
+— Iron sword (decent damage)
+— Iron armor (huge survivability boost)
+— Bucket (water bucket = life saver)
+— Shield (blocks 100% melee and arrow damage when raised)
+— Iron door (zombies can't break it, unlike wooden doors on Hard)
+
+**Priority order for iron spending:**
+1. Iron pickaxe (you literally can't progress without it)
+2. Water bucket
+3. Shield
+4. Iron armor set (24 ingots total — helmet 5, chest 8, legs 7, boots 4)
+5. Second iron pickaxe (they break)
+
+**Pro tip:** NEVER mine diamonds with a stone pickaxe — the block breaks and you get nothing. You need iron pickaxe or better. This is the most common and most devastating new-player mistake.`,
+        images: [
+          { src: 'images/iron_chestplate.png', label: 'Iron Chestplate', cls: 'block' }
+        ]
+      },
+      {
+        heading: "Shields — Criminally Underused by New Players",
+        text: `Craft a shield (1 iron ingot + 6 planks). Hold it in your off-hand. Right-click (or crouch on some platforms) to raise it.
+
+**A raised shield:**
+— Blocks 100% of melee damage
+— Blocks arrows completely
+— Reduces explosion damage
+— Blocks Blaze fireballs
+
+**Pro tip:** Against skeletons, raise your shield and walk toward them. They can't hurt you. Close the distance and sword them down. This alone transforms skeleton encounters from terrifying to trivial.
+
+**Warning:** Axes disable shields for 5 seconds. Vindicators (the axe-wielding illagers) are dangerous because of this.`,
+        images: [
+          { src: 'images/shield.png', label: 'Shield', cls: 'block' }
+        ]
+      }
+    ]
+  },
+  {
+    id: "mid-game",
+    icon: "💎",
+    title: "Mid Game — Diamonds, Enchanting, and the Nether",
+    content: [
+      {
+        heading: "Diamond Gear — What to Craft First",
+        text: `Diamonds are rare. You'll find maybe 1-4 per branch-mining session early on. Spend them wisely.
+
+**Priority:**
+1. **Enchanting table** (2 diamonds + 4 obsidian + 1 book) — This is more important than diamond armor. Enchanting multiplies the power of everything.
+2. **Diamond pickaxe** — Mines obsidian (needed for Nether portal and enchanting table). Also the fastest pickaxe tier below netherite.
+3. **Diamond sword** — Meaningful damage upgrade.
+4. **Diamond armor** — Eventually, but iron armor with enchantments is often better than unenchanted diamond.
+
+**Pro tip:** DO NOT enchant diamond gear until you have an enchanting setup with bookshelves (explained below). Unenchanted diamond is good but enchanted diamond is transformative. Save your diamonds until you're ready to enchant them properly.`,
+        images: [
+          { src: 'images/diamond_pickaxe.png', label: 'Diamond Pickaxe', cls: 'sprite' },
+          { src: 'images/diamond_sword.png', label: 'Diamond Sword', cls: 'sprite' }
+        ]
+      },
+      {
+        heading: "Enchanting — The Biggest Power Spike in the Game",
+        text: `Enchanting is where Minecraft goes from "surviving" to "dominating." A fully enchanted player is 5-10× more powerful than an unenchanted one.
+
+**Setting up:**
+1. Craft an enchanting table (2 diamonds + 4 obsidian + 1 book).
+2. Surround it with bookshelves. You need 15 bookshelves for maximum level enchants. Each bookshelf = 3 books + 6 planks. Each book = 3 paper (from sugarcane) + 1 leather (from cows).
+3. Place bookshelves 1 block away from the enchanting table with nothing in between (air gap). The classic setup is a U-shape, 2 high.
+4. You need lapis lazuli (mined at Y=0 area) as currency for each enchant.
+5. You need XP levels (from killing mobs, mining, smelting, breeding animals).
+
+**How enchanting works:**
+— Place item + lapis in the enchanting table. Three options appear with level requirements (1, 2, and 3).
+— The level 3 option (30 levels) gives the best enchants.
+— You can preview ONE enchantment per option — but each option actually applies multiple enchants.
+— If you don't like any option, enchant a book or cheap item at level 1 to "reroll" the options.
+
+**Must-have enchantments:**
+— **Protection IV** (armor) — Reduces all damage by 16% per piece. Full set = 64% reduction.
+— **Sharpness V** (sword) — +3 damage per hit. Huge.
+— **Unbreaking III** (everything) — Items last ~4× longer.
+— **Mending** (everything) — XP you collect repairs the item. Makes gear essentially permanent. THIS IS THE MOST IMPORTANT ENCHANTMENT IN THE GAME. It doesn't appear on the enchanting table — you get it from villager trading, fishing, or dungeon loot.
+— **Fortune III** (pickaxe) — Multiplies ore drops. One diamond ore can drop 1-4 diamonds. This is how you go from scarce diamonds to stacks of them.
+— **Efficiency V** (pickaxe) — Mines FAST. Quality of life enchant.
+— **Feather Falling IV** (boots) — Reduces fall damage by 48%. Saved more lives than any other single enchant.
+— **Respiration III** (helmet) — Underwater breathing time × 4.
+— **Power V** (bow) — Massive arrow damage.
+— **Infinity** (bow) — Unlimited arrows from one arrow. Doesn't stack with Mending (choose one per bow).
+— **Looting III** (sword) — More drops from mobs. More ender pearls, more blaze rods, more everything.
+
+**Pro tip:** Enchanting is NOT random luck if you're smart about it. Enchant books at level 30 repeatedly. Store the good ones. Then combine them on an anvil onto your gear. This is more resource-intensive but lets you build exactly the gear you want.
+
+**Pro tip:** An anvil is critical. It lets you combine enchanted books onto items, combine two enchanted items (merging their enchants), and rename items. Craft one from 3 iron blocks + 4 iron ingots (31 iron total). Anvils degrade with use and eventually break.`,
+        images: [
+          { src: 'images/enchanting_table.png', label: 'Enchanting Table', cls: 'block' },
+          { src: 'images/enchanted_book.png', label: 'Enchanted Book', cls: 'sprite' },
+          { src: 'images/anvil.png', label: 'Anvil', cls: 'block' }
+        ]
+      },
+      {
+        heading: "The Nether — Preparation and Portal",
+        text: `The Nether is a separate dimension full of lava, hostile mobs, and critical resources. You need to go here to eventually beat the game.
+
+**Making a Nether Portal:**
+— Frame of obsidian: minimum 4 wide × 5 tall (10 obsidian for the minimum portal, corners optional).
+— Light it with flint and steel (1 iron ingot + 1 flint from gravel).
+— Step into the purple swirl.
+
+**Alternatively (no diamonds needed):** You can cast a portal using a bucket of water and a lava pool. Place lava source blocks where you want obsidian, then pour water over them. It's slow and fiddly but means you can reach the Nether without mining any obsidian.
+
+**Before entering the Nether, bring:**
+— Full iron armor minimum (enchanted preferred)
+— Iron or diamond sword
+— Bow + at least 32 arrows
+— Stack of cobblestone (ghasts can't break it, for bridging and shelter)
+— Food (at least 32 cooked beef)
+— Crafting table + extra materials
+— LOTS of building blocks
+— Golden apples if you have them
+— Flint and steel (if a ghast destroys your portal flame, you need to relight it or you're STRANDED)
+
+**CRITICAL pro tip:** WRITE DOWN YOUR PORTAL COORDINATES. Both the Overworld coords and the Nether coords. If you lose your portal in the Nether, you may never find your way home.
+
+**Pro tip:** Nether distances are 1:8 with the Overworld. Walking 1 block in the Nether = 8 blocks in the Overworld. This is used for fast travel: build a Nether highway between two portals and you've essentially built a high-speed rail system. A 1,000-block Nether walk = 8,000 blocks of Overworld travel.`,
+        images: [
+          { src: 'images/obsidian.png', label: 'Obsidian', cls: 'block' }
+        ]
+      },
+      {
+        heading: "Nether Mobs and Threats",
+        text: `**Ghasts** — Large white floating mobs that shoot explosive fireballs. You can hit the fireball back at them with a sword or arrow. They're scary but fragile — one reflected fireball kills them.
+
+**Blazes** — Found in Nether Fortresses. Shoot fireballs in bursts of 3. You MUST kill these — they drop blaze rods, which are required to beat the game. Approach with a shield (blocks fireballs), or snipe with a bow. They're immune to fire/lava.
+
+**Wither Skeletons** — Tall black skeletons in Nether Fortresses. They inflict Wither effect (poison-like damage, darkens hearts so you can't see your health). Their stone swords hurt. Fight them one at a time. They drop wither skeleton skulls rarely (needed for summoning the Wither boss — later game).
+
+**Piglins** — Gold-armored pig people. They're neutral IF you wear at least one piece of gold armor. Without gold armor, they attack on sight. You can barter with them — throw gold ingots on the ground and they'll give random items, including ender pearls, fire resistance potions, and obsidian.
+
+**Hoglins** — Hostile pig beasts. They're the only Nether mob you can farm for food (cooked hoglin meat = porkchops).
+
+**Magma Cubes** — Slimes but in the Nether. Split into smaller versions when killed. Annoying more than dangerous.
+
+**Endermen** — Also spawn in the Nether. Same rules: don't look at their face.
+
+**Pro tip:** Wear one gold boot or helmet at all times in the Nether, even if the rest of your armor is iron/diamond. This single piece prevents Piglin aggression and costs almost nothing.`,
+        images: [
+          { src: 'images/ghast.png', label: 'Ghast', cls: 'mob' },
+          { src: 'images/blaze.png', label: 'Blaze', cls: 'mob' },
+          { src: 'images/wither_skeleton.png', label: 'Wither Skeleton', cls: 'mob' },
+          { src: 'images/piglin.png', label: 'Piglin', cls: 'mob' }
+        ]
+      },
+      {
+        heading: "Nether Fortress — The Mandatory Structure",
+        text: `Nether Fortresses are dark-brick structures with long bridges and corridors. You MUST find one because:
+— Blazes spawn here (blaze rods → blaze powder → Eyes of Ender + brewing)
+— Wither skeletons spawn here
+— Nether wart grows here (needed for brewing potions)
+
+**Finding one:**
+Fortresses generate along the Z-axis (north/south) in bands. If you're searching, travel east or west (along the X-axis). They can be hundreds of blocks apart.
+
+**Pro tip:** Nether Fortresses are dangerous. Don't explore unprepared. Bring building blocks to create safe paths and retreats, place torches to mark explored areas, and fight mobs one at a time by funneling them through narrow corridors.
+
+**How many blaze rods do you need?** Minimum 7 (to be safe, get 10-12). You need blaze powder (crafted from rods) to fuel the brewing stand AND to craft Eyes of Ender. One rod = 2 powder. You need at least 12 Eyes of Ender (12 blaze powder). Rods also make fuel for the brewing stand. Get extras.`,
+        images: [
+          { src: 'images/blaze_rod.png', label: 'Blaze Rod', cls: 'sprite' }
+        ]
+      },
+      {
+        heading: "Brewing Potions — Liquid Power-Ups",
+        text: `Brewing is optional but makes everything dramatically easier.
+
+**Setup:** Brewing stand (1 blaze rod + 3 cobblestone) + glass bottles (3 glass from smelting sand) + nether wart (found in Nether Fortresses).
+
+**Process:** Fill bottles with water → add nether wart (makes Awkward Potion, the base for almost everything) → add secondary ingredient.
+
+**Essential potions:**
+
+**Fire Resistance** (awkward + magma cream) — Makes you immune to fire and lava. Walking through lava lakes. Swimming in lava. Blaze fireballs. 8 minutes of invulnerability to the Nether's biggest threat. This is the #1 potion in the game.
+
+**Healing** (awkward + glistering melon) — Instant health. Drink it mid-fight.
+
+**Strength** (awkward + blaze powder) — +3 damage per hit for 3 minutes. Massive in boss fights.
+
+**Swiftness** (awkward + sugar) — 20% speed boost. Great for exploration and fleeing.
+
+**Night Vision** (awkward + golden carrot) — See in the dark. Caves become trivial. The Nether becomes navigable.
+
+**Pro tip:** Add redstone dust to extend potion duration. Add glowstone dust to make potions stronger (but shorter). Add gunpowder to make splash potions (throw them). Add dragon's breath to make lingering potions (create an area effect).
+
+**Pro tip:** Fire Resistance potions turn the Nether from terrifying to a cakewalk. Brew several before major Nether expeditions.`,
+        images: [
+          { src: 'images/brewing_stand.png', label: 'Brewing Stand', cls: 'block' }
+        ]
+      }
+    ]
+  },
+  {
+    id: "villages",
+    icon: "🏘️",
+    title: "Villages and Villager Trading — The Broken Mechanic",
+    content: [
+      {
+        heading: "Why Villagers Are Overpowered",
+        text: `Villager trading is the most powerful progression system in Minecraft, and most new players completely ignore it. A well-set-up trading hall can provide:
+— **Mending books** (from Librarians) — The most important enchantment, unobtainable from enchanting tables
+— **ANY enchanted book** — Protection IV, Sharpness V, Efficiency V, Fortune III... all purchasable
+— **Diamond armor and tools** (from Armorers and Toolsmiths)
+— **Ender pearls** (from Clerics)
+— **Golden carrots and glistering melons** (from Farmers)
+— **Arrows, bows, crossbows** (from Fletchers)
+— **Emeralds** — The currency, easily farmed by selling crops to Farmers
+
+**Pro tip:** This is not an exaggeration — a mature villager trading setup removes the need for mining diamonds entirely. You can get full enchanted diamond gear purely from villagers.`
+      },
+      {
+        heading: "How Villager Professions Work",
+        text: `Villagers get their profession from the job site block near them:
+— **Librarian** = Lectern (the single most useful villager)
+— **Farmer** = Composter
+— **Armorer** = Blast Furnace
+— **Toolsmith** = Smithing Table
+— **Weaponsmith** = Grindstone
+— **Cleric** = Brewing Stand
+— **Fletcher** = Fletching Table
+— **Butcher** = Smoker
+— **Cartographer** = Cartography Table
+— **Others** exist but are less critical
+
+**Key mechanic:** If a villager has NEVER been traded with, you can break their job block, and they'll lose their profession. Place the block again and they'll re-pick a profession with NEW random trades. This lets you reroll until you get the trades you want.
+
+**Pro tip for getting Mending:** Place a lectern near an unemployed villager. Check the Librarian's trades. If the first trade isn't Mending, break the lectern, wait for them to lose the profession, place it again. Repeat. On average it takes 20-30 attempts, but it's worth every second. Once you see Mending for 10-20 emeralds, LOCK IT IN by making that trade once.`
+      },
+      {
+        heading: "Emerald Farming (Infinite Money)",
+        text: `The fastest emerald sources:
+— **Farmer villagers:** Sell them 20 wheat, 22 carrots, 26 potatoes, or 4 pumpkins for 1 emerald each trade. With an auto-crop farm, this is infinite emeralds.
+— **Fletcher villagers:** Sell them 32 sticks for 1 emerald. Sticks. From wood. Essentially free.
+— **Librarian villagers:** Sell them paper (from sugarcane) and books.
+— **Cleric villagers:** Sell them rotten flesh (from zombie farms).
+
+**Pro tip:** The stick trade with Fletchers is the easiest infinite emerald source. Grow trees → craft sticks → sell to Fletcher. That's it. You can fund your entire enchanting library this way.`
+      },
+      {
+        heading: "Protecting Your Villagers",
+        text: `Villagers are fragile and dumb. Zombies kill them, they wander into lava, they suffocate in walls. Protect your investment:
+
+— Light the village heavily (torches everywhere)
+— Build walls or fences around the village
+— Put doors on every building
+— Place beds and job blocks inside secure structures
+— Build an iron golem (4 iron blocks in T-shape + carved pumpkin on top) for village defense
+
+**Pro tip:** Consider building a dedicated "trading hall" — a structure with individual 1×1 or 2×1 cells for villagers, each with their job block and a bed. This prevents them from wandering, makes trading efficient, and keeps them alive. It looks like a prison. It works perfectly.
+
+**Zombie villagers:** If a zombie kills a villager, it may convert them into a zombie villager (100% chance on Hard). You can cure zombie villagers by throwing a Splash Potion of Weakness at them and then feeding them a golden apple. Cured villagers give MASSIVE discounts — trades that cost 20 emeralds can drop to 1.`
+      }
+    ]
+  },
+  {
+    id: "endgame",
+    icon: "🐉",
+    title: "Endgame — Finding the Stronghold and Beating the Dragon",
+    content: [
+      {
+        heading: "Eyes of Ender — Your Compass to the End",
+        text: `To reach the Ender Dragon, you need to find a Stronghold — an underground structure with an End Portal.
+
+**Crafting Eyes of Ender:** 1 ender pearl + 1 blaze powder = 1 Eye of Ender.
+— Ender pearls: Kill Endermen, or trade with Piglins/Clerics.
+— Blaze powder: Craft from blaze rods (kill Blazes in Nether Fortress).
+
+**Using Eyes of Ender:**
+1. Throw one (right-click). It floats up and drifts toward the nearest stronghold.
+2. Walk in that direction. Throw another one. Follow the direction.
+3. When the Eye starts going DOWN instead of forward, you're above the stronghold.
+4. Dig down. The stronghold is typically 20-40 blocks underground.
+5. Eyes have a 20% chance to shatter when thrown. Bring at least 15.
+
+**Pro tip:** The End Portal has 12 frame blocks. Each needs an Eye of Ender placed in it. Some may already have Eyes when you find it (random). You typically need 8-12 Eyes to activate the portal.`,
+        images: [
+          { src: 'images/ender_pearl.png', label: 'Ender Pearl', cls: 'sprite' },
+          { src: 'images/eye_of_ender.png', label: 'Eye of Ender', cls: 'sprite' }
+        ]
+      },
+      {
+        heading: "Preparing for the Dragon Fight",
+        text: `**Gear check — minimum recommended:**
+— Full diamond armor with Protection IV (or at least III)
+— Diamond sword with Sharpness IV-V
+— Bow with Power IV-V + at least 2 stacks of arrows (or Infinity)
+— Ender pearls (at least 5-10 extras)
+— Slow Falling potions (HIGHLY recommended — you can brew these with phantom membranes + awkward potion)
+— Water bucket
+— Cobblestone/building blocks (at least 2 stacks)
+— Pumpkin for your head (wearing a pumpkin prevents Endermen from aggro-ing when you look at them — the End is FULL of Endermen)
+— Beds (yes, beds — explained below)
+— Food (golden apples if possible, otherwise cooked steak)
+— Healing potions
+
+**Pro tip about the pumpkin:** Yes, it limits your view with a carved overlay. But the End dimension has Endermen everywhere. Without a pumpkin, one accidental look triggers a swarm. With it, they're harmless. The reduced visibility is a small price.`
+      },
+      {
+        heading: "The Dragon Fight",
+        text: `The End is a series of obsidian pillars on an island over the void. The Ender Dragon circles the pillars, and End Crystals on top of the pillars heal her.
+
+**Phase 1 — Destroy the End Crystals:**
+— Shoot them with your bow. They explode.
+— Some crystals are inside iron cages. You'll need to pillar up (build a tower of blocks to reach them), break the cage, then destroy the crystal. Or use ender pearls to teleport up.
+— Destroy ALL crystals before focusing on the dragon. She'll heal faster than you can damage her otherwise.
+
+**Phase 2 — Kill the Dragon:**
+— When she perches on the fountain in the center, sprint in and hit her with your sword. This is where most damage happens.
+— When she's flying, snipe with the bow.
+— She shoots dragon breath (purple acid clouds). Avoid them. You can collect dragon's breath with glass bottles for lingering potions.
+— If knocked into the air, ender pearl to safety or use Slow Falling potion.
+— The void below the island is instant death. Don't fall off.
+
+**The Bed Strategy (Java Edition):**
+Beds explode when used in the End (or Nether), dealing massive damage. Experienced players kill the dragon in minutes by placing beds near her head when she perches and right-clicking them. The explosion hurts you too, so place a block between yourself and the bed. This is the fastest dragon kill method. It's risky but devastating.
+
+**Pro tip:** Don't rush. The dragon fight is not timed. Take your time with crystals. Wait for good perch opportunities. Play safe. A cautious fight takes 10-15 minutes and costs nothing. A reckless fight can cost all your gear in the void.`
+      },
+      {
+        heading: "After the Dragon",
+        text: `**The XP fountain:** The dragon drops about 68 levels of XP on first kill. Massive.
+
+**The End Gateway:** A small portal appears on the edge of the main island. Throw an ender pearl through it.
+
+**The Outer End Islands:** This is where End Cities, Elytra, and shulker boxes are found.
+— **End Cities** have excellent loot chests (enchanted diamond gear, iron, gold).
+— **End Ships** (floating ships near End Cities) contain the **Elytra** — wings that let you fly. This is the #1 most desired item in the game. There's also a dragon head here.
+— **Shulker Boxes** are crafted from shulker shells (dropped by Shulkers in End Cities). They're portable chests — you can fill them with items and carry them in your inventory. 27 extra slots per box. They're permanent inventory upgrades and completely change how you play.
+
+**Pro tip:** The Elytra is fragile and will break without Mending. This is another reason Mending is the most important enchantment — it makes the Elytra permanent.
+
+**Pro tip:** You can fly with Elytra + firework rockets for propulsion. Craft rockets from paper + gunpowder (no firework star — stars cause damage). This is the Minecraft endgame movement system. Walking becomes obsolete.`,
+        images: [
+          { src: 'images/elytra.png', label: 'Elytra', cls: 'block' },
+          { src: 'images/shulker_box.png', label: 'Shulker Box', cls: 'block' }
+        ]
+      }
+    ]
+  },
+  {
+    id: "redstone",
+    icon: "🔴",
+    title: "Redstone Basics — Minecraft's Wiring System",
+    content: [
+      {
+        heading: "What Redstone Does",
+        text: `Redstone is Minecraft's version of electrical wiring. It powers doors, pistons, lights, traps, and automated farms. You don't need it to beat the game, but it makes everything more efficient and fun.
+
+**Core components:**
+— **Redstone dust** — The "wire." Carries signal up to 15 blocks.
+— **Redstone torch** — A power source. Also acts as a NOT gate (inverts signal).
+— **Repeater** — Extends signal another 15 blocks. Also adds delay (1-4 ticks).
+— **Comparator** — Reads container fullness, signal strength. Advanced.
+— **Piston** — Pushes blocks when powered. Sticky pistons pull them back.
+— **Observer** — Detects block changes and emits a pulse. Key to auto-farms.
+— **Hopper** — Transfers items between containers. The backbone of item sorting and collection.
+— **Dropper/Dispenser** — Dropper drops items, Dispenser uses them (fires arrows, places water, etc.).
+
+**Pro tip:** You don't need to understand all of redstone to benefit from it. Even just knowing how hoppers work opens up automatic smelting, automatic crop collection, and mob farm item collection.`
+      },
+      {
+        heading: "Useful Beginner Builds",
+        text: `**Auto-smelter:** Hopper feeding into furnace, hopper below furnace catching output. Put fuel in the furnace, dump ores in the top chest, collect ingots from the bottom chest.
+
+**Sugar cane farm:** Plant sugar cane, place observer facing the top cane block, connect to piston that breaks it. Sugar cane grows, observer fires, piston breaks it, hopper collects. Infinite paper for trading.
+
+**Iron door with button:** Button on outside → redstone to iron door → door opens for 1 second then closes. Zombie-proof entrance.
+
+**Automatic chicken cooker:** Chickens in a 1×1 space on a hopper, eggs collected and dispensed back at them (or into a lava blade setup). Sounds cruel. Produces infinite cooked chicken. One of the first "farms" most players build.
+
+**Pro tip:** YouTube tutorials for specific redstone builds are your friend. Search "Minecraft [version] [thing you want to automate] farm tutorial." Don't try to invent farms from scratch unless you enjoy the engineering puzzle — other players have already optimized everything.`
+      }
+    ]
+  },
+  {
+    id: "farms",
+    icon: "🌾",
+    title: "Mob Farms and XP Farms",
+    content: [
+      {
+        heading: "Why Farms Matter",
+        text: `Once you start enchanting, you'll burn through XP and lapis constantly. Farms solve this by producing XP and resources passively or semi-passively.
+
+**General mob farm principle:** Mobs spawn in dark spaces → water/systems push them to a kill zone → you collect drops and XP.`
+      },
+      {
+        heading: "Simple Mob Tower (Dark Room Farm)",
+        text: `1. Build a platform high in the sky (128 blocks up reduces ground-level spawn competition).
+2. Create dark rooms (8×8 minimum, multiple layers stacked).
+3. Water channels push mobs to a central hole.
+4. Mobs fall 22-23 blocks (enough to nearly kill them, so you can one-hit for XP).
+5. Stand at the bottom, hit them, collect drops.
+
+Produces: XP, string, gunpowder, bones, arrows, rotten flesh, ender pearls, spider eyes.
+
+**Pro tip:** Mob farms work best when you're the only player online and there are no caves nearby. Mobs have a global spawn cap — if mobs exist in nearby caves, fewer spawn in your farm. Light up all caves within 128 blocks of your farm for maximum efficiency (or build it over an ocean).`
+      },
+      {
+        heading: "Enderman Farm (Best XP in the Game)",
+        text: `Built in the End dimension after killing the dragon:
+1. Travel 200+ blocks from the main island.
+2. Build a platform with a 3-block-tall roof (Endermen are 3 blocks tall — they can't fit).
+3. Place an Endermite (spawns rarely from ender pearl throws) in a minecart on the platform.
+4. Endermen aggro on Endermites. They swarm toward it, fall off the platform, and die or get funneled to you.
+
+This farm produces absurd XP — enough to go from 0 to 30 levels in about 30 seconds. Also produces ender pearls by the thousands.
+
+**Pro tip:** This is the endgame XP solution. Once you build this, enchanting and Mending repair become trivially easy.`,
+        images: [
+          { src: 'images/enderman.png', label: 'Enderman', cls: 'mob' }
+        ]
+      },
+      {
+        heading: "Other Important Farms to Know About",
+        text: `**Iron farm** — Exploits villager mechanics to spawn iron golems, which drop iron. Requires 3 villagers, 3 beds, line of sight to a zombie (to scare them). Produces ~300 iron/hour. No more mining for iron ever.
+
+**Gold farm (Nether)** — Zombie Piglins spawn on nether roof in certain designs. Produces gold for Piglin bartering, golden apples, powered rails.
+
+**Creeper farm** — Uses trapdoors to filter only creepers (they're short enough to spawn under trapdoors). Produces gunpowder for rockets (Elytra fuel) and TNT.
+
+**Blaze farm** — Built in a Nether Fortress around a blaze spawner. Produces blaze rods for potions and Eyes of Ender.
+
+**Raid farm** — Exploits the raid mechanic (triggered by Bad Omen effect near a village) to farm emeralds, totems of undying, enchanted crossbows, and more. Complex to build but incredibly rewarding.
+
+**Pro tip:** Don't try to build all farms at once. Build them as you need the resources. The priority order is: simple mob farm (XP + gunpowder) → iron farm → crop farm for villager trading → Enderman farm → whatever else you want.`
+      }
+    ]
+  },
+  {
+    id: "building",
+    icon: "🏗️",
+    title: "Building Tips — Making Things Look Good",
+    content: [
+      {
+        heading: "The #1 Building Mistake",
+        text: `New players build boxes. Flat walls, flat roofs, one material. This is the single biggest aesthetic error.
+
+**Fix it with three principles:**
+1. **Depth** — Push or pull parts of the wall in/out. Add window sills (slabs or stairs sticking out 1 block). Pillars that stick out. Recessed doorways.
+2. **Shape variation** — Break up rectangles. Add L-shapes, different roof heights, porches, balconies, towers.
+3. **Material variety** — Use 2-3 block types per build. Example: cobblestone walls, oak log pillars, oak plank floors, stone brick accents. Too many materials = chaotic. Too few = boring.`
+      },
+      {
+        heading: "Roof Styles",
+        text: `**No flat roofs.** They look terrible. Instead:
+— **Gabled roof:** Stairs blocks forming an A-shape. Simple and effective.
+— **Hip roof:** Slopes on all four sides. More complex but looks great.
+— **Mansard roof:** Steep lower section, flat upper. Fancy.
+— **Overhang:** Extend the roof 1 block past the walls. This alone makes any build 3× better.
+
+**Pro tip:** Use stair blocks for roofs, not full blocks. Stairs create the angled surface without the bulk. Mix in slabs for transitions.`
+      },
+      {
+        heading: "Interior Design",
+        text: `**Lighting:** Don't just spam torches on walls. Use lanterns hanging from chains, hidden lighting under carpets over glowstone, sea lanterns behind paintings, or end rods as modern lamps. The goal is ambient light without visible light sources on every wall.
+
+**Furniture (there is no furniture in vanilla Minecraft, so you fake it):**
+— Table = fence post + pressure plate on top
+— Chair = stair block with signs on each side as armrests
+— Couch = stair blocks in a row with signs on the ends
+— Fridge = iron block stack with iron door, dispenser inside for food
+— Fireplace = netherrack (burns forever when lit) surrounded by stone bricks, with a chimney
+
+**Floors:** Don't leave dirt or raw stone floors. Use planks, polished stone variants, terracotta, or mix patterns (stripped logs as border, different wood planks as infill).
+
+**Pro tip:** Scale matters. Most beginners build rooms too small. A good room is at least 5×7 interior. Build bigger than you think you need — it's always easier to fill empty space than expand cramped rooms.`
+      },
+      {
+        heading: "Landscaping",
+        text: `The area around your build matters as much as the build itself.
+
+— **Paths:** Use gravel, cobblestone, or path blocks (use shovel on grass) to create walkways.
+— **Gardens:** Mix flowers, leaf blocks, fences, and lanterns.
+— **Terraforming:** Smooth out harsh terrain transitions. Add custom trees (build them from logs and leaves by hand for more natural shapes).
+— **Water features:** A small pond or fountain using water source blocks adds life. Fountains can use waterlogged stairs/slabs for visual effect.
+
+**Pro tip:** Watch a Grian video on YouTube for building tips. Grian is widely considered the best building educator in Minecraft. Even one video will dramatically improve your builds.`
+      }
+    ]
+  },
+  {
+    id: "netherite",
+    icon: "🔥",
+    title: "Netherite — The Endgame Material",
+    content: [
+      {
+        heading: "What Is Netherite and Why Does It Matter",
+        text: `Netherite is the tier above diamond. Netherite gear:
+— Has more durability than diamond
+— Mines slightly faster
+— Deals slightly more damage
+— Has higher armor toughness and knockback resistance
+— **Does NOT burn in lava or fire** — if you die in lava, netherite items float and survive
+— Has a unique dark, textured look
+
+It's an upgrade TO diamond gear, not a replacement. You craft diamond gear first, then upgrade it using a Smithing Table.`
+      },
+      {
+        heading: "How to Get Netherite",
+        text: `1. Mine **Ancient Debris** in the Nether at Y=15 (optimal level). It's extremely rare — expect 1-2 per chunk if you're lucky.
+2. Smelt Ancient Debris into **Netherite Scraps** (1 debris = 1 scrap).
+3. Combine 4 Netherite Scraps + 4 Gold Ingots on a crafting table = 1 **Netherite Ingot**.
+4. Use a **Smithing Table** (4 planks + 2 iron ingots) with a **Netherite Upgrade Smithing Template** + diamond item + netherite ingot = netherite item.
+
+**The Smithing Template problem (1.20+):** In newer versions, you need a Netherite Upgrade Smithing Template, found in Bastion Remnants in the Nether. You can duplicate it (1 template + 7 diamonds + 1 netherrack on a crafting table) so you only need to find one.
+
+**Mining method — Bed Bombing:**
+Beds explode in the Nether (same as the End). Dig to Y=15, dig a 1×1 tunnel, place a bed at the end, stand back a few blocks behind a block for protection, right-click the bed. It explodes a large area, revealing any Ancient Debris (which is blast-resistant and survives the explosion).
+
+This is faster than pickaxe mining. Bring lots of beds (wool + planks) and food/healing.
+
+**Alternative: TNT mining.** Same principle. TNT blasts a large area, Ancient Debris survives. More resource-intensive but cleaner.
+
+**Pro tip:** You need 36 Ancient Debris for a full set of armor and all tools. That's a LOT of mining. Prioritize: upgrade your pickaxe first (most used tool), then sword, then chestplate, then the rest.`,
+        images: [
+          { src: 'images/ancient_debris.png', label: 'Ancient Debris', cls: 'block' },
+          { src: 'images/netherite_ingot.png', label: 'Netherite Ingot', cls: 'sprite' }
+        ]
+      }
+    ]
+  },
+  {
+    id: "protips",
+    icon: "🧠",
+    title: "Pro Tips, Tricks, and Secrets",
+    content: [
+      {
+        heading: "Combat",
+        text: `— **Attack cooldown (Java Edition):** Don't spam-click. Wait for the attack indicator to fully reset between swings. Incomplete swings deal reduced damage. Time your hits.
+— **Critical hits:** Jump and hit on the way down. Deals 50% bonus damage. Stars appear on the mob.
+— **Sprint attacks:** Sprinting + hitting deals knockback. Good for spacing. Bad against Creepers (you want them AWAY, not being chased).
+— **Sweep attacks (Java):** Swords hit multiple mobs in a horizontal arc if you're standing still. Useful for crowds.
+— **Axe vs. sword:** Axes deal more damage per hit but are slower. Axes disable shields for 5 seconds. In PvP, axes are often preferred. In PvE, swords are usually better due to speed and Looting enchant.
+— **Against Creepers:** Sprint-hit then back away. They need 1.5 seconds to detonate. Hit, retreat, hit, retreat. Never let them get close while stationary.
+— **Totem of Undying:** Hold in off-hand. If you die, it activates and saves you once. Farmed from Evokers (raid mobs) or raid farms. Carry one ALWAYS once you have it.`,
+        images: [
+          { src: 'images/totem.png', label: 'Totem of Undying', cls: 'sprite' }
+        ]
+      },
+      {
+        heading: "Movement and Navigation",
+        text: `— **Sprinting:** Double-tap forward key (or use sprint key). Costs more hunger.
+— **Crouch/Shift:** Prevents you from walking off edges. ESSENTIAL for building over voids, bridging, or near lava. You literally cannot fall off a block while crouching.
+— **Boats:** Place on water, ride at high speed. Fastest early-game transport. Also works on ice — a boat on blue ice is the fastest non-Elytra transport in the game.
+— **Nether fast travel:** 1 Nether block = 8 Overworld blocks. Build a nether highway (ice road + boat or just a safe tunnel) for massive travel speed.
+— **F3 debug screen (Java):** Shows coordinates (XYZ), biome, light level, direction you're facing. Essential for navigation.
+— **Lodestone + compass:** A compass points to a lodestone when linked. Useful for finding bases without memorizing coordinates.
+— **Death coordinates:** When you die, WRITE DOWN YOUR COORDINATES from the death screen. You have about 5 minutes to retrieve items before they despawn.
+
+**Pro tip:** Build a coordinate book in real life. Write down: home base, Nether portal (both sides), villages, stronghold, ocean monument, any important locations. Losing your base coordinates is devastating.`
+      },
+      {
+        heading: "Inventory and Storage",
+        text: `— **Ender chest:** Linked across all ender chests. Put valuables in it — even if you die, the contents persist in ANY other ender chest. Crafted from 8 obsidian + 1 eye of ender. Every player should have one.
+— **Shulker boxes (post-dragon):** 27-slot portable chests. The ultimate inventory expansion. Color-code them with dyes for organization.
+— **Bundle (1.21+):** Holds 64 items worth of mixed stuff. Good for organizing small quantities.
+— **Item sorting system:** Using hoppers, comparators, and a specific layout, you can build systems that automatically sort items into labeled chests. Search YouTube for "Minecraft item sorter" — it's one of the most useful redstone builds.
+
+**Pro tip:** When going on any dangerous mission, leave your best gear in an ender chest at home. Bring your SECOND-best set. This way, dying never costs you everything.`
+      },
+      {
+        heading: "Useful Tricks Most Players Don't Know",
+        text: `— **Torches break gravel/sand:** Place a torch under a falling column of gravel, and every gravel block above breaks instantly into items. Clears gravel in caves in seconds.
+— **Waterlogging:** Most non-full blocks (stairs, slabs, fences, signs) can have water placed inside them. Useful for hidden water sources in builds.
+— **Door breathing:** Place a door underwater. The air pocket inside lets you breathe.
+— **Scaffolding:** Crafted from bamboo + string. Free-standing climbable tower. Best block for building tall structures (climb up, build outward, break scaffolding when done).
+— **Respawn anchor:** Works in the Nether like a bed works in the Overworld. Charged with glowstone. Sets your spawn in the Nether. Expensive but useful for Nether-heavy play.
+— **Name tags:** Found in dungeon/mineshaft/stronghold chests or from Librarian villagers. Use on an anvil to name it, then apply to a mob to prevent despawning and give it a name. Named mobs never disappear.
+— **Silk Touch pickaxe:** Mines blocks without converting them (get stone instead of cobblestone, ore blocks instead of drops, glass without breaking, grass blocks, etc.). Also lets you pick up spawners in some modded versions.
+— **Fortune III on everything:** Works on diamonds, coal, lapis, redstone, emeralds, quartz, amethyst, and copper. Does NOT work on iron or gold ore (these drop raw ore regardless — smelt them).
+— **Lava bucket fuel:** A lava bucket smelts 100 items. The most efficient single fuel source. 1 bucket = 100 ingots. Use it.
+
+**Pro tip:** If you hear cave sounds (ambient moaning, train-like rumbles), that means there's an unlit cave within 10 blocks of you. It's atmospheric, but it also tells you there's a dark space mobs can spawn in nearby.`
+      },
+      {
+        heading: "Multiplayer Father-Son Tips",
+        text: `— **Share a base but have personal rooms.** Kids love having their own space.
+— **Divide roles:** One person mines, the other builds/farms. Parallel progress is faster.
+— **Coordinate schedules:** Both must be in bed to skip night. Make a rule about when to sleep.
+— **Mark your portal and base** with unique blocks (colored wool tower, pillar of gold blocks). Beacon-like markers visible from far away.
+— **Don't steal from each other's chests.** Use signs to label ownership. Trust issues ruin shared worlds fast.
+— **Consider a LAN world for latency-free play.** One of you hosts, the other joins. No server needed.
+— **Back up your world regularly.** Nothing is worse than corruption or accidental deletion destroying months of work. Copy the save folder to a different location weekly.
+— **Set shared goals.** "This week we find the stronghold." "Next goal: build an iron farm." Shared objectives keep the game exciting for both of you.`
+      }
+    ]
+  },
+  {
+    id: "progression",
+    icon: "📋",
+    title: "Complete Progression Checklist",
+    content: [
+      {
+        heading: "Phase 1 — Survival (Days 1-3)",
+        text: `□ Punch trees, get wood
+□ Craft crafting table
+□ Craft wooden pickaxe → mine stone → craft stone tools
+□ Find/build shelter before dark
+□ Kill 3 sheep → craft bed → sleep
+□ Build furnace → cook food
+□ Dig a mine → find coal and iron
+□ Craft full stone tool set (pick, sword, axe, shovel)
+□ Note down your base coordinates`
+      },
+      {
+        heading: "Phase 2 — Establishment (Days 4-10)",
+        text: `□ Mine at least 30 iron
+□ Craft iron pickaxe, iron sword, iron armor set
+□ Craft water bucket (NEVER leave home without it)
+□ Craft shield
+□ Build a real base (not dirt) with lighting, storage, bed
+□ Start a crop farm (wheat, carrots, or potatoes)
+□ Explore surroundings — find a village if possible
+□ Build a pen and breed animals (cows for leather, sheep for wool)
+□ Set up organized chest storage`
+      },
+      {
+        heading: "Phase 3 — Diamond Hunting (Days 10-20)",
+        text: `□ Branch mine at Y=-59
+□ Find your first diamonds (need minimum 5 for enchanting table + pick)
+□ Craft diamond pickaxe
+□ Mine obsidian (at least 14: 10 for portal, 4 for enchanting table)
+□ Craft enchanting table
+□ Farm sugarcane → paper → books
+□ Farm cows → leather
+□ Build bookshelves (15 of them)
+□ Set up enchanting room
+□ Enchant your gear (Protection, Sharpness, Efficiency, Unbreaking)
+□ Find lapis lazuli for enchanting`
+      },
+      {
+        heading: "Phase 4 — The Nether (Days 20-35)",
+        text: `□ Build Nether portal
+□ Enter the Nether wearing gold armor piece
+□ Explore carefully — bring cobblestone for bridges and shelters
+□ Find a Nether Fortress
+□ Kill Blazes — collect 10+ blaze rods
+□ Collect Nether Wart from the fortress
+□ Return home alive
+□ Set up brewing stand
+□ Brew Fire Resistance potions
+□ Return to Nether with Fire Resistance for safer exploration
+□ Barter with Piglins (throw gold ingots) for ender pearls and other loot`
+      },
+      {
+        heading: "Phase 5 — Villager Empire (Anytime, But Start Early)",
+        text: `□ Find or create a village
+□ Secure it (walls, lights, iron golem)
+□ Set up Farmer villager — sell crops for emeralds
+□ Set up Fletcher villager — sell sticks for emeralds
+□ Set up Librarian — reroll for Mending book
+□ Get Mending on your primary tools and armor
+□ Get other enchantment books (Protection IV, Fortune III, etc.)
+□ Set up more Librarians for a full enchantment library
+□ Get diamond gear from Armorer/Toolsmith villagers`
+      },
+      {
+        heading: "Phase 6 — The End (Days 35-50)",
+        text: `□ Craft 15+ Eyes of Ender
+□ Throw Eyes, follow them to the Stronghold
+□ Dig down, find the End Portal
+□ Fill the portal with Eyes of Ender
+□ Gear up fully (enchanted diamond, bow, food, pumpkin, blocks)
+□ Enter the End
+□ Destroy all End Crystals (bow + pillar up for caged ones)
+□ Kill the Ender Dragon
+□ Enter the End Gateway (throw ender pearl through the small portal)
+□ Find End Cities and End Ship
+□ GET THE ELYTRA
+□ Get shulker shells → craft shulker boxes`
+      },
+      {
+        heading: "Phase 7 — Post-Dragon (Ongoing)",
+        text: `□ Build an Enderman XP farm in the End
+□ Build an iron farm in the Overworld
+□ Upgrade gear to Netherite (mine Ancient Debris at Y=15 in Nether)
+□ Build an Elytra launch pad (fireworks + Elytra = flight)
+□ Build a Nether highway for fast travel
+□ Build a mob farm for gunpowder (firework rockets)
+□ Build a creeper farm for more gunpowder
+□ Explore Ocean Monuments (Elder Guardians, sponges, prismarine)
+□ Explore Woodland Mansions (rare, far away — fly there with Elytra)
+□ Defeat the Wither boss (3 wither skulls + 4 soul sand = summon)
+□ Get a Beacon from the Wither (Nether Star + glass + obsidian)
+□ Build a beacon pyramid for permanent buffs (Speed, Haste, etc.)
+□ Build a raid farm for totems of undying and emeralds
+□ Create an automatic item sorting system
+□ Build your dream mega-base
+□ Explore all biomes and collect all types of blocks
+□ Breed every tameable animal (horses, cats, wolves, parrots, foxes, axolotls)
+□ Find and activate all types of structures (Pillager Outposts, Shipwrecks, Desert Temples, Jungle Temples, Ruined Portals, Bastions, etc.)`,
+        images: [
+          { src: 'images/nether_star.png', label: 'Nether Star', cls: 'sprite' }
+        ]
+      }
+    ]
+  },
+  {
+    id: "structures",
+    icon: "🗺️",
+    title: "World Structures Worth Finding",
+    content: [
+      {
+        heading: "Overworld Structures",
+        text: `**Villages** — Free food, beds, villagers for trading, potential iron golems. Biomes: plains, desert, taiga, savanna, snowy. Loot varies. ALWAYS interact with villages.
+
+**Desert Temples** — TNT trap at the bottom (4 chests above a pressure plate connected to TNT). Dig around the pressure plate. Loot includes diamonds, gold, emeralds, enchanted books. Worth raiding early.
+
+**Jungle Temples** — Trap with dispensers shooting arrows. Lever puzzle inside. Modest loot but fun.
+
+**Shipwrecks** — Found underwater or partially beached. Three chests: supply, treasure, map chest. Treasure maps lead to buried treasure (heart of the sea for Conduit — underwater breathing beacon).
+
+**Ocean Monuments** — Large underwater structure. Elder Guardians give Mining Fatigue. Sponges inside are valuable (remove water). Prismarine is a good building block. Hard to raid without water breathing and good gear.
+
+**Pillager Outposts** — Tower full of Pillagers. Kill the captain (wears banner) to get Bad Omen effect → triggers a raid when you enter a village. Raids drop emeralds and Totems of Undying.
+
+**Woodland Mansions** — Massive structures far from spawn. Evokers and Vindicators inside. Totem of Undying drops from Evokers. The mansion itself has hidden rooms with loot.
+
+**Mineshafts** — Underground tunnel systems. Cave spider spawners (annoying), rails you can collect, chests with enchanted books and other loot. Good source of string and iron.
+
+**Strongholds** — Where the End Portal is. Also has libraries (books), silverfish blocks (annoying), and modest loot.
+
+**Ancient Cities (Deep Dark)** — At Y=-52 in deep dark biomes. Extremely valuable loot (enchanted diamond gear, swift sneak enchant) BUT home of the Warden. The Warden is essentially unkillable (500 HP, massive damage). Sneak through. Don't trigger sculk sensors. If the Warden spawns, RUN.`
+      },
+      {
+        heading: "Nether Structures",
+        text: `**Nether Fortress** — Essential for Blazes and Nether Wart. Dark brick, long bridges.
+
+**Bastion Remnants** — Large structures made of blackstone. Piglins and brutes guard them. INCREDIBLE loot: netherite upgrade templates, gold blocks, enchanted diamond gear, ancient debris. Piglin Brutes always attack (gold armor doesn't help). Plan your approach. Four types: housing, treasure, stables, bridge.
+
+**Ruined Portals** — Partially built Nether portals with a chest. Found in both dimensions. Sometimes have gold blocks or enchanted golden gear.`
+      }
+    ]
+  },
+  {
+    id: "biomes",
+    icon: "🌍",
+    title: "Important Biomes and What They Offer",
+    content: [
+      {
+        heading: "Key Biomes",
+        text: `**Plains** — Villages, horses, bees. Best starting biome. Flat for building.
+
+**Forest / Birch Forest** — Abundant wood. Flowers for dyes. Wolves in regular forests.
+
+**Taiga / Old Growth Taiga** — Villages, wolves, foxes, sweet berries. Podzol and moss for decoration.
+
+**Desert** — Sandstone, desert temples, desert villages, cacti (useful for trash disposal — items thrown at cactus are destroyed). No rain.
+
+**Jungle** — Bamboo (scaffolding, pandas), cocoa beans, parrots, ocelots, jungle temples, melons. Dense and hard to navigate but resource-rich.
+
+**Mushroom Island** — NO HOSTILE MOBS SPAWN HERE. The safest biome in the game. Mooshrooms give mushroom stew when milked with a bowl. Build your base here if you find one.
+
+**Mountains/Stony Peaks** — Emerald ore (only mountain biome), goats, great views, challenging terrain.
+
+**Deep Ocean** — Ocean Monuments, shipwrecks, drowned (zombies that drop tridents, a rare and powerful throwable weapon).
+
+**Swamp / Mangrove Swamp** — Slimes spawn at night on the surface (slimeballs for sticky pistons, leads). Witch huts. Blue orchids.
+
+**Lush Caves** — Underground biome with glow berries, azalea, dripleaf. Axolotls spawn here in water. Beautiful for underground bases.
+
+**Deep Dark** — Underground biome at Y=-52. Sculk blocks, sculk sensors, sculk shriekers, Ancient Cities. The Warden spawns if you trigger shriekers. Approach with extreme caution.
+
+**Cherry Grove** — Pink cherry blossom trees. Purely aesthetic but gorgeous. Great building material.
+
+**Pro tip:** If you find a Mushroom Island, seriously consider building a secondary base there. The "no hostile mob spawning" rule makes it the safest location in the game. Build farms here without worrying about mob interference.`
+      }
+    ]
+  },
+  {
+    id: "common-deaths",
+    icon: "💀",
+    title: "How You Will Die (and How to Prevent It)",
+    content: [
+      {
+        heading: "Common Deaths and Prevention",
+        text: `**Falling into lava while mining** — ALWAYS carry a water bucket. Place water instantly when you fall. Or mine forward cautiously and never dig straight down.
+
+**NEVER DIG STRAIGHT DOWN.** This is rule #1 of Minecraft. You can fall into lava, a cave, or a ravine with no warning. Always dig in a 2-wide or staircase pattern.
+
+**Creeper explosion** — Listen for the hiss. Sprint away. Build walls around your base. Light up surrounding areas.
+
+**Skeleton snipe** — Raise shield, approach. They can't hurt you while shielded. Or build cover.
+
+**Falling off a cliff** — Hold shift/crouch near edges. Keep Feather Falling on boots. Carry water bucket for MLG saves.
+
+**Drowning** — Watch oxygen bubbles. Carry doors (create air pockets). Respiration helmet enchant. Or just surface.
+
+**Starving** — Always carry at least 32 cooked meat. Running out of food in a cave or the Nether is a death sentence.
+
+**Losing your way in a cave** — Place torches on the RIGHT wall going in. Follow LEFT wall going out. Or use colored blocks to mark your path.
+
+**The Warden** — Don't fight it. You will lose. Sneak away, or pillar up and leave.
+
+**The Void (in the End)** — Falling off the End island = instant death + lose everything. Build bridge edges carefully. Wear Elytra. Carry ender pearls to teleport to safety.
+
+**Lava in the Nether** — Fire Resistance potions. That's it. Always have them.
+
+**Pro tip:** Enable "keep inventory" in the game rules (gamerule keepInventory true) if losing items is too frustrating, especially when playing with a child. Some purists say it "ruins" the game. It doesn't. It keeps the game fun. You can always disable it later when you want more challenge.`,
+        images: [
+          { src: 'images/warden.png', label: 'Warden', cls: 'mob' },
+          { src: 'images/creeper.png', label: 'Creeper', cls: 'mob' }
+        ]
+      }
+    ]
+  }
+];
+
+const openSections = new Set(["core-concepts"]);
+let allExpanded = false;
+
+function renderBold(text) {
+  return text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+
+function renderImages(images) {
+  if (!images || images.length === 0) return '';
+  const items = images.map(img => `
+    <div class="img-item">
+      <img src="${img.src}" alt="${img.label}" class="${img.cls}">
+      <span>${img.label}</span>
+    </div>
+  `).join('');
+  return `<div class="img-strip">${items}</div>`;
+}
+
+function buildSections() {
+  const container = document.getElementById('sections');
+  container.innerHTML = '';
+  SECTIONS.forEach(section => {
+    const isOpen = openSections.has(section.id);
+    const div = document.createElement('div');
+    div.className = 'section' + (isOpen ? ' open' : '');
+    div.id = 'sec-' + section.id;
+
+    const contentBlocks = section.content.map(block => `
+      <div class="content-block">
+        <h3>${block.heading}</h3>
+        <p>${renderBold(block.text)}</p>
+        ${renderImages(block.images)}
+      </div>
+    `).join('');
+
+    div.innerHTML = `
+      <button class="section-header" onclick="toggleSection('${section.id}')">
+        <span class="section-icon">${section.icon}</span>
+        <span class="section-title">${section.title}</span>
+        <span class="section-arrow">▶</span>
+      </button>
+      <div class="section-body">${contentBlocks}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function toggleSection(id) {
+  const el = document.getElementById('sec-' + id);
+  if (openSections.has(id)) {
+    openSections.delete(id);
+    el.classList.remove('open');
+  } else {
+    openSections.add(id);
+    el.classList.add('open');
+  }
+}
+
+function toggleAll() {
+  allExpanded = !allExpanded;
+  const btn = document.querySelector('.btn-toggle-all');
+  if (allExpanded) {
+    SECTIONS.forEach(s => openSections.add(s.id));
+    btn.textContent = 'Collapse All';
+  } else {
+    openSections.clear();
+    btn.textContent = 'Expand All';
+  }
+  buildSections();
+  document.querySelector('.btn-toggle-all').onclick = toggleAll;
+}
+
+buildSections();
+</script>
+</body>
+</html>
