@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Complete Minecraft Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400;700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1eb;
+      --card-bg: #ffffff;
+      --header-bg: #f9f7f3;
+      --header-active: #eef5e8;
+      --border: #ddd5c8;
+      --text: #2a2520;
+      --text-body: #4a4540;
+      --accent: #3d7a1c;
+      --accent-dim: #2d5a10;
+      --accent-glow: rgba(61, 122, 28, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --card-bg: #232323;
+        --header-bg: #2a2a2a;
+        --header-active: #2d3a2d;
+        --border: #333;
+        --text: #e8e4dc;
+        --text-body: #c4bfb6;
+        --accent: #7fba5c;
+        --accent-dim: #5a8a3e;
+        --accent-glow: rgba(127, 186, 92, 0.08);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, sans-serif;
+      padding: 24px 16px 60px;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; }
+
+    .header { text-align: center; margin-bottom: 32px; }
+    .header-icon { font-size: 48px; margin-bottom: 8px; }
+    h1 {
+      font-family: 'Vollkorn', Georgia, serif;
+      font-size: 32px; font-weight: 900;
+      color: var(--text); line-height: 1.2;
+    }
+    .subtitle {
+      font-family: 'Vollkorn', Georgia, serif;
+      font-size: 15px; color: var(--accent);
+      margin-top: 8px; font-style: italic;
+    }
+
+    .controls { text-align: right; margin-bottom: 16px; }
+    .btn-toggle-all {
+      background: var(--header-bg); border: 1px solid var(--border);
+      color: var(--accent); padding: 6px 14px; border-radius: 6px;
+      cursor: pointer; font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px; font-weight: 600;
+    }
+    .btn-toggle-all:hover { background: var(--header-active); }
+
+    .section {
+      margin-bottom: 12px; border-radius: 8px;
+      border: 1px solid var(--border); overflow: hidden;
+      background: var(--card-bg);
+    }
+    .section.open { box-shadow: 0 2px 12px rgba(0,0,0,0.12); }
+
+    .section-header {
+      width: 100%; padding: 16px 20px;
+      background: var(--header-bg); border: none; cursor: pointer;
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'Vollkorn', Georgia, serif;
+      font-size: 18px; font-weight: 700; color: var(--text); text-align: left;
+    }
+    .section.open .section-header { background: var(--header-active); }
+    .section-icon { font-size: 24px; flex-shrink: 0; }
+    .section-title { flex: 1; }
+    .section-arrow { font-size: 14px; opacity: 0.5; flex-shrink: 0; transition: transform 0.2s; }
+    .section.open .section-arrow { transform: rotate(90deg); }
+
+    .section-body { display: none; padding: 8px 20px 20px; }
+    .section.open .section-body { display: block; }
+
+    .content-block { margin-top: 16px; }
+    .content-block h3 {
+      font-family: 'Vollkorn', Georgia, serif;
+      font-size: 16px; font-weight: 700; color: var(--accent);
+      margin-bottom: 8px; line-height: 1.3;
+    }
+    .content-block p {
+      font-size: 14.5px; line-height: 1.75;
+      color: var(--text-body); white-space: pre-wrap;
+    }
+    .content-block strong { color: var(--text); font-weight: 600; }
+
+    /* Image strips */
+    .img-strip {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      margin-top: 14px; align-items: flex-end;
+    }
+    .img-item {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 5px;
+    }
+    .img-item img {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .img-item img.mob  { height: 90px; width: auto; image-rendering: auto; }
+    .img-item img.block { height: 64px; width: auto; image-rendering: auto; }
+    .img-item img.sprite { height: 48px; width: auto; }
+    .img-item span {
+      font-size: 11px; color: var(--text-body);
+      font-family: 'Source Sans 3', sans-serif;
+      text-align: center;
+    }
+
+    .footer {
+      margin-top: 32px; padding: 20px; border-radius: 8px;
+      background: var(--accent-glow); border: 1px solid var(--accent-dim);
+      text-align: center;
+    }
+    .footer-quote { font-family: 'Vollkorn', Georgia, serif; font-size: 15px; color: var(--accent); font-style: italic; }
+    .footer-sub { font-size: 13px; color: var(--text-body); margin-top: 8px; }
+
+    @page {
+      margin: 1.8cm 1.5cm;
+    }
+    @media print {
+      body { background: white; color: black; padding: 0; margin: 0; font-size: 13px; }
+      .container { max-width: 100%; }
+      .header { margin-bottom: 16px; }
+      .header-icon { font-size: 32px; }
+      h1 { font-size: 22px; }
+      .subtitle { font-size: 13px; margin-top: 4px; }
+      .controls { display: none; }
+
+      /* sections can span pages — avoid only orphans headers at page bottom */
+      .section {
+        box-shadow: none;
+        border-color: #ccc;
+        margin-bottom: 6px;
+        break-inside: auto;
+      }
+      .section-header {
+        background: #f0f0f0 !important;
+        padding: 10px 16px;
+        font-size: 15px;
+        break-after: avoid; /* never leave a header alone at bottom of page */
+      }
+      .section-body { display: block !important; padding: 4px 16px 12px; }
+      .section-arrow { display: none; }
+
+      /* keep each content block together, but let the section flow across pages */
+      .content-block {
+        break-inside: avoid;
+        margin-top: 10px;
+      }
+      .content-block h3 { color: #2d5a10; font-size: 13px; margin-bottom: 4px; }
+      .content-block p { color: #333; font-size: 12.5px; line-height: 1.6; }
+
+      .img-strip { break-inside: avoid; margin-top: 8px; gap: 10px; }
+      .img-item img.mob { height: 70px; }
+      .img-item img.block { height: 50px; }
+      .img-item img.sprite { height: 36px; }
+
+      .footer { border-color: #aaa; break-inside: avoid; margin-top: 16px; padding: 12px; }
+      .footer-quote { font-size: 13px; }
+      .footer-sub { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-icon">⛏️</div>
+    <h1>The Complete Minecraft Guide</h1>
+    <p class="subtitle">From first tree punch to Ender Dragon — everything a father and son need to know</p>
+  </div>
+
+  <div class="controls">
+    <button class="btn-toggle-all" onclick="toggleAll()">Expand All</button>
+  </div>
+
+  <div id="sections"></div>
+
+  <div class="footer">
+    <p class="footer-quote">"The only wrong way to play Minecraft is to not enjoy it."</p>
+    <p class="footer-sub">Don't stress about doing things "right." Explore, build, fail, learn, and have fun together.</p>
+  </div>
+
+</div>
+
+<script>
+const SECTIONS = [
+  {
+    id: "core-concepts",
+    icon: "🧱",
+    title: "Core Concepts You Need First",
+    content: [
+      {
+        heading: "How Minecraft Works",
+        text: `Minecraft is an open-world survival/creative game made of 1-meter blocks. There's no mandatory storyline — you set your own goals. But there IS a final boss (the Ender Dragon) and a loose progression path that most players follow.
+
+The world is procedurally generated and essentially infinite. It has three dimensions: the Overworld (where you spawn), the Nether (a hellish dimension you portal into), and the End (where the final boss lives).
+
+Everything revolves around gathering resources, crafting tools, building shelter, and surviving hostile mobs (monsters) that spawn in darkness.`
+      },
+      {
+        heading: "Game Modes",
+        text: `**Survival** — You gather everything, can die, need food. This is the "real" game.
+**Creative** — Unlimited blocks, you can fly, can't die. Great for building practice and testing ideas before committing in survival.
+**Hardcore** — Survival but one life only. World deletes on death. Not recommended yet.
+**Adventure** — For custom maps. Ignore for now.
+
+**Pro tip:** Start a Creative world alongside your Survival world. Use Creative to practice redstone, test building designs, or figure out how to navigate a structure before risking your survival gear.`
+      },
+      {
+        heading: "Difficulty Settings",
+        text: `**Peaceful** — No hostile mobs spawn. You regenerate health automatically. Good for pure building.
+**Easy** — Mobs spawn but deal less damage. You can't starve to death (health stops at 5 hearts).
+**Normal** — Standard experience. Recommended once you're comfortable.
+**Hard** — Mobs deal more damage, doors can be broken by zombies, you CAN starve to death.
+
+**Pro tip for father-son play:** Start on Easy. There's no shame in it. Switch to Normal once you stop dying to basic zombies. The jump to Hard is significant — save it for when you have enchanted diamond gear.`
+      },
+      {
+        heading: "The HUD and Health System",
+        text: `**Hearts** — 10 hearts = 20 health points. Each heart is 2 HP.
+**Hunger bar** — 10 drumsticks. When full (above 17/20 food points), you regenerate health. When empty, you take starvation damage.
+**Armor bar** — Appears above hearts when wearing armor. Each icon = 2 armor points.
+**Experience bar** — Green bar at bottom. XP is used for enchanting, NOT for leveling up stats. You lose XP on death.
+**Oxygen bubbles** — Appear when underwater. You have 15 seconds of air.
+
+**Pro tip:** Hunger doesn't just affect starvation — it controls healing. If your hunger bar is below 90% full, you heal slowly. Below 30%, you don't heal at all. Keeping food topped off IS your healing strategy.`
+      },
+      {
+        heading: "Understanding Light Levels",
+        text: `This is the single most important mechanic new players miss. Hostile mobs spawn in darkness — specifically at light level 0 (Java Edition, since 1.18).
+
+**Torches** emit light level 14 and prevent spawns within about 12 blocks.
+**Lanterns** emit light level 15 (slightly better).
+**Glowstone** emits light level 15.
+**Soul torches/lanterns** emit light level 10 — they look cool but are worse for mob-proofing.
+
+**Pro tip:** Place torches every 12 blocks in all directions to fully mob-proof an area. In caves, spam torches. You can never have too many. A stack of 64 torches is the minimum for any cave expedition.`,
+        images: [
+          { src: 'images/torch.png', label: 'Torch', cls: 'sprite' }
+        ]
+      }
+    ]
+  },
+  {
+    id: "day1",
+    icon: "🌅",
+    title: "Day 1 — The Critical First 10 Minutes",
+    content: [
+      {
+        heading: "Immediate Priorities (First 60 Seconds)",
+        text: `The moment you spawn, you're on a clock. You have roughly 10 real-world minutes before nightfall, and night WILL kill unprepared players.
+
+1. **Punch a tree.** Hold down the attack button on a log block. Break 4-6 logs minimum.
+2. **Open your inventory** (E key on PC). Convert logs into planks (1 log = 4 planks).
+3. **Make a crafting table** (4 planks in a 2×2 grid).
+4. **Place the crafting table** and make wooden pickaxe: 3 planks on top row, 2 sticks in center column.
+5. **Find stone** (gray blocks, often visible on hillsides or dig down 2-3 blocks). Mine at least 11 cobblestone.
+6. **Make a stone pickaxe, stone sword, and stone axe.** Stone tools are 2× faster and more durable than wood.
+
+The wooden pickaxe exists ONLY to mine your first cobblestone. Never make other wooden tools — they're a waste of resources.`,
+        images: [
+          { src: 'images/crafting_table.png', label: 'Crafting Table', cls: 'block' },
+          { src: 'images/furnace.png', label: 'Furnace', cls: 'block' }
+        ]
+      },
+      {
+        heading: "Before Sunset (Minutes 3-8)",
+        text: `Now that you have stone tools:
+
+**Kill animals.** Cows, pigs, sheep, chickens — kill everything you see and cook the meat later. You need at least 3 wool blocks from sheep (any color) for a bed. A bed is CRITICAL — it sets your respawn point and skips the dangerous night.
+
+**Gather more wood.** Get at least 20 more logs. You'll burn through wood faster than you expect.
+
+**Make a furnace** (8 cobblestone in a ring). Place it, put raw meat on top and wood/planks/coal on bottom.
+
+**Find or make shelter.** Three options:
+— Dig into a hillside 5 blocks deep, place a door.
+— Build a 5×5 dirt/cobblestone hut.
+— Find a village (if lucky) and commandeer a house.
+
+**Pro tip:** Your first shelter doesn't need to be pretty. A dirt box with a door, a bed, a crafting table, and a furnace is all you need. You'll build something real later.`
+      },
+      {
+        heading: "The Bed — Most Important Item in Early Game",
+        text: `Craft a bed (3 wool + 3 planks) and SLEEP IN IT the first night. This does two things:
+
+1. **Skips night** — no monsters to deal with.
+2. **Sets your spawn point** — if you die, you respawn HERE instead of the random world spawn (which you may never find again).
+
+**CRITICAL pro tip:** ALWAYS sleep in your bed when you move to a new base. If you die without a spawn point set, you could respawn thousands of blocks away from all your stuff.
+
+**Pro tip:** If playing multiplayer (even just two of you), ALL players must be in beds simultaneously for night to skip. Coordinate.`,
+        images: [
+          { src: 'images/bed.png', label: 'Bed', cls: 'block' }
+        ]
+      },
+      {
+        heading: "What Kills New Players on Night 1",
+        text: `**Zombies and Skeletons** — Most common. Zombies are melee, skeletons shoot arrows.
+**Creepers** — Green, silent, EXPLODE near you. They destroy blocks. The most hated mob in the game.
+**Spiders** — Can climb walls. Neutral during daytime, hostile at night.
+**Endermen** — Tall black figures. ONLY hostile if you look at their face. Don't look at them yet.
+
+**Pro tip:** If you're caught outside at night, pillar up. Jump and place a block beneath you repeatedly until you're 10+ blocks high. Mobs can't reach you (except skeletons — their arrows can). Wait for dawn. The sun burns zombies and skeletons.`,
+        images: [
+          { src: 'images/zombie.png', label: 'Zombie', cls: 'mob' },
+          { src: 'images/skeleton.png', label: 'Skeleton', cls: 'mob' },
+          { src: 'images/creeper.png', label: 'Creeper', cls: 'mob' },
+          { src: 'images/spider.png', label: 'Spider', cls: 'mob' },
+          { src: 'images/enderman.png', label: 'Enderman', cls: 'mob' }
+        ]
+      }
+    ]
+  },
+  {
+    id: "early-game",
+    icon: "⛏️",
+    title: "Days 2-10 — Early Game Essentials",
+    content: [
+      {
+        heading: "Establish a Real Base",
+        text: `Your dirt hut served its purpose. Now build something functional:
+
+**Minimum base requirements:**
+— Walls and roof (any solid block — cobblestone is fireproof and abundant)
+— Well-lit interior (torches every 6 blocks for aesthetics, every 12 for function)
+— Bed
+— Multiple furnaces (smelt faster with 2-3 running in parallel)
+— Chests for storage (2 chests side by side = double chest = 54 slots)
+— Crafting table
+— Secure entrance (a door, or better: a 1-wide entrance with a pressure plate so it auto-opens)
+
+**Pro tip:** Label your chests mentally or with item frames later. Dump chests become a nightmare. Organize early: one for ores/minerals, one for food, one for building blocks, one for tools/weapons/armor, one for miscellaneous.`
+      },
+      {
+        heading: "Mining Strategy — The Foundation of Everything",
+        text: `Mining is how you get iron, gold, diamonds, redstone, lapis lazuli, and emeralds. Good mining technique separates struggling players from thriving ones.
+
+**Branch Mining (Most Efficient for Diamonds):**
+1. Dig a staircase down to Y=-59 (press F3 on Java to see coordinates; on Bedrock, enable "Show Coordinates" in settings).
+2. At Y=-59, dig a long main tunnel (2 blocks high, 1 block wide).
+3. Every 3rd block on each side, dig a branch tunnel 20-30 blocks long.
+4. The 3-block spacing means you see every block in the walls between branches — nothing is hidden.
+
+**Y-Level Guide (as of 1.18+ world generation):**
+— **Diamonds:** Y=-59 to Y=-64 (deepslate level). Y=-59 is optimal.
+— **Iron:** Y=16 is the peak, but iron spawns broadly. You'll find plenty in normal caves.
+— **Gold:** Y=-16 peak, but found throughout deepslate.
+— **Coal:** Y=96 peak, found in mountains and near surface.
+— **Copper:** Y=48 peak.
+— **Lapis Lazuli:** Y=0 peak. You need this for enchanting.
+— **Redstone:** Y=-59, same level as diamonds.
+— **Emeralds:** Y=256 peak, ONLY in mountain biomes.
+
+**Pro tip:** Carry at least: 1 water bucket (for lava, more below), 64+ torches, a stack of cobblestone (bridging over lava lakes), food, and a crafting table. Leave your valuables at home — if you die mining, you don't want to lose your enchanted gear.`
+      },
+      {
+        heading: "The Water Bucket — Your Best Friend",
+        text: `A single water bucket is arguably the most powerful item in Minecraft. Craft one from 3 iron ingots.
+
+**Uses:**
+— **Lava protection:** Place water to turn lava into obsidian. Saved countless lives.
+— **Fall damage negation:** Place water at your feet just before hitting the ground. Called a "MLG water bucket." Hard to execute but practice it — it's a fundamental skill.
+— **Creeper damage control:** Water slows creeper approaches and reduces explosion block damage.
+— **Mob farming:** Water pushes mobs. Used in every mob farm design.
+— **Fire extinguisher:** Standing in water puts you out.
+— **Nether portal creation:** With a lava pool and water bucket, you can cast obsidian block by block without needing a diamond pickaxe to mine existing obsidian.
+
+**Pro tip:** ALWAYS carry a water bucket when mining, exploring, or doing anything remotely dangerous. It's a panic button for half the deadly situations in the game.
+
+**Pro tip:** Water doesn't work in the Nether — it evaporates instantly. Plan accordingly.`,
+        images: [
+          { src: 'images/water_bucket.png', label: 'Water Bucket', cls: 'sprite' }
+        ]
+      },
+      {
+        heading: "Food and Farming",
+        text: `You need sustainable food. Hunting random animals works early but doesn't scale.
+
+**Best early foods:**
+— **Bread** (3 wheat) — Easy, renewable, but only restores 5 hunger points. Fine for early game.
+— **Cooked porkchop / cooked beef** — 8 hunger points each. Best common foods in the game.
+— **Baked potato** — 5 hunger points. Potatoes are easy to farm and only need a furnace.
+
+**Setting up a wheat/carrot/potato farm:**
+1. Find seeds (break tall grass), or find carrots/potatoes in villages.
+2. Use a hoe on dirt/grass blocks near water (within 4 blocks of water source).
+3. Plant seeds. They grow through stages. Fully grown wheat is golden-brown. Fully grown carrots and potatoes stick out of the ground more visibly.
+4. Bonemeal (from bones dropped by skeletons, or composters) instantly grows crops.
+
+**Pro tip about Saturation:** Foods have a hidden "saturation" stat that matters more than the hunger bar suggests. Golden carrots have the highest saturation in the game — they're technically the best food despite only showing 6 hunger points. Cooked beef and porkchops are the practical best before you can mass-produce golden carrots.
+
+**Pro tip:** Build your farm INSIDE your base or surrounded by fences/walls with torches. Mobs can trample crops by jumping on them. One zombie can ruin an entire field.`
+      },
+      {
+        heading: "Iron — The First Real Milestone",
+        text: `Iron is the gateway material. It unlocks:
+— Iron pickaxe (needed to mine diamonds, gold, redstone, emeralds)
+— Iron sword (decent damage)
+— Iron armor (huge survivability boost)
+— Bucket (water bucket = life saver)
+— Shield (blocks 100% melee and arrow damage when raised)
+— Iron door (zombies can't break it, unlike wooden doors on Hard)
+
+**Priority order for iron spending:**
+1. Iron pickaxe (you literally can't progress withou
